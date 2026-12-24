@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f8f6">
+    <title>Chrono // Noel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="countdown-screen">
+      <header class="topline" aria-label="Timer status">
+        <span class="brand">CHRONO <span class="brand-mark">// NOEL</span></span>
+        <span class="sync-status"><span class="sync-dot"></span> LIVE SYNC</span>
+      </header>
+
+      <section class="timer" aria-labelledby="timer-heading">
+        <p class="eyebrow">CHRISTMAS COUNTDOWN</p>
+        <h1 id="timer-heading">Christmas is coming</h1>
+        <time class="digits" id="countdown" aria-label="Countdown loading">--:--</time>
+        <div class="time-units" aria-hidden="true">
+          <span>MINUTES</span>
+          <span>SECONDS</span>
+        </div>
+      </section>
+
+      <footer class="target-line">
+        <span class="target-label">TARGET DATETIME</span>
+        <time datetime="2026-12-24T16:00:00+08:00">24 DEC 2026 <span class="target-separator">/</span> 16:00 MNL</time>
+      </footer>
+    </main>
+  </body>
+</html>

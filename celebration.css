@@ -1,0 +1,472 @@
+:root {
+  color-scheme: light;
+  --paper: #173a35;
+  --gold: #886426;
+  --berry: #b84f58;
+  --pine: #64866f;
+  --snow: #f5f9f8;
+  --muted: #586f69;
+  font-family: "Space Mono", monospace;
+  color: var(--paper);
+  background: var(--snow);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f2f7f5 52%, #e5efec 100%);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(100, 134, 111, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 79, 88, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+}
+
+.string-lights {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: clamp(20px, 5vw, 76px);
+  left: clamp(20px, 5vw, 76px);
+  display: flex;
+  justify-content: space-between;
+  height: 38px;
+}
+
+.string-lights::before {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  left: 0;
+  height: 18px;
+  content: "";
+  border-top: 1px solid rgba(100, 134, 111, 0.4);
+  border-radius: 50%;
+}
+
+.string-lights span {
+  position: relative;
+  width: 10px;
+  height: 15px;
+  border-radius: 2px 2px 6px 6px;
+  background: var(--bulb, var(--gold));
+  box-shadow: 0 0 12px var(--bulb, var(--gold));
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.string-lights span:nth-child(3n + 1) {
+  --bulb: var(--berry);
+}
+
+.string-lights span:nth-child(3n) {
+  --bulb: var(--pine);
+}
+
+.string-lights span:nth-child(2) {
+  animation-delay: -0.5s;
+}
+
+.string-lights span:nth-child(3) {
+  animation-delay: -1.1s;
+}
+
+.string-lights span:nth-child(4) {
+  animation-delay: -0.8s;
+}
+
+.string-lights span:nth-child(5) {
+  animation-delay: -1.4s;
+}
+
+.string-lights span:nth-child(6) {
+  animation-delay: -0.3s;
+}
+
+.string-lights span:nth-child(7) {
+  animation-delay: -1.2s;
+}
+
+.string-lights span:nth-child(8) {
+  animation-delay: -0.7s;
+}
+
+.string-lights span:nth-child(9) {
+  animation-delay: -1.5s;
+}
+
+.string-lights span:nth-child(10) {
+  animation-delay: -0.9s;
+}
+
+.string-lights span:nth-child(11) {
+  animation-delay: -0.4s;
+}
+
+.snowfall {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: rgba(122, 153, 145, 0.52);
+}
+
+.snowfall span {
+  position: absolute;
+  top: -12vh;
+  left: var(--left);
+  font-size: 17px;
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+}
+
+.celebration-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(100% - 56px, 1440px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: 34px 26px;
+  animation: scene-enter 900ms ease-out both;
+}
+
+.celebration-bar,
+.celebration-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 10px;
+}
+
+.brand {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+}
+
+.brand-mark,
+.season-note,
+.celebration-footer {
+  color: var(--muted);
+}
+
+.season-note,
+.season-label,
+.celebration-footer {
+  font-size: 10px;
+}
+
+.greeting {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 1440px);
+  padding-block: 16px;
+  text-align: center;
+}
+
+.season-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  color: var(--gold);
+  animation: fade-in 700ms ease-out 100ms both;
+}
+
+.ring-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.ring-mark::before {
+  position: absolute;
+  top: -5px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  content: "";
+  border: 1px solid var(--snow);
+  background: var(--berry);
+  transform: rotate(45deg);
+}
+
+.greeting-title {
+  display: grid;
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 312px;
+  font-weight: 600;
+  line-height: 0.68;
+}
+
+.word {
+  display: block;
+  opacity: 0;
+  animation: proposal-line-fade 900ms ease-out both;
+}
+
+.word-ronalyn {
+  color: var(--gold);
+  animation-delay: 250ms;
+}
+
+.word-will {
+  color: var(--paper);
+  animation-delay: 1350ms;
+}
+
+.word-marry {
+  color: var(--berry);
+  animation-delay: 2450ms;
+}
+
+.wish {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 39px;
+  line-height: 1.15;
+  opacity: 0;
+  animation: fade-in 800ms ease-out 3450ms both;
+}
+
+.pine-line {
+  position: absolute;
+  right: 0;
+  bottom: 50px;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 2.6vw, 30px);
+  height: 165px;
+  z-index: 0;
+  opacity: 0.56;
+  pointer-events: none;
+}
+
+.pine-tree {
+  position: relative;
+  width: 60px;
+  height: 122px;
+  transform-origin: center bottom;
+  animation: tree-sway 4.5s ease-in-out infinite alternate;
+}
+
+.pine-tree::before {
+  position: absolute;
+  inset: 0 0 12px;
+  content: "";
+  background: linear-gradient(150deg, #78a582, #356c4c 72%);
+  clip-path: polygon(50% 0, 62% 22%, 57% 22%, 76% 45%, 68% 45%, 94% 74%, 63% 74%, 63% 100%, 37% 100%, 37% 74%, 6% 74%, 32% 45%, 24% 45%, 43% 22%, 38% 22%);
+}
+
+.pine-tree::after {
+  position: absolute;
+  bottom: 0;
+  left: 25px;
+  width: 10px;
+  height: 24px;
+  content: "";
+  background: #92764f;
+}
+
+.pine-tree:nth-child(2n) {
+  height: 88px;
+  animation-delay: -1.4s;
+}
+
+.pine-tree:nth-child(3n) {
+  height: 146px;
+  animation-delay: -2.2s;
+}
+
+.pine-tree:nth-child(4n) {
+  height: 105px;
+  animation-delay: -0.8s;
+}
+
+.celebration-footer {
+  position: relative;
+  z-index: 2;
+  padding-top: 16px;
+  border-top: 1px solid rgba(100, 134, 111, 0.28);
+}
+
+.celebration-footer i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline: 7px;
+  border-radius: 50%;
+  background: var(--berry);
+  vertical-align: middle;
+}
+
+@keyframes scene-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes proposal-line-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.55; filter: brightness(0.85); }
+  to { opacity: 1; filter: brightness(1.35); }
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift), 112vh, 0) rotate(360deg); }
+}
+
+@keyframes tree-sway {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
+}
+
+@media (max-width: 1400px) {
+  .greeting-title {
+    font-size: 208px;
+  }
+
+  .wish {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 800px) {
+  .greeting-title {
+    font-size: 144px;
+  }
+
+  .wish {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .celebration-layout {
+    width: calc(100% - 36px);
+    padding-block: 28px 22px;
+  }
+
+  .celebration-bar,
+  .celebration-footer,
+  .season-note,
+  .season-label {
+    font-size: 9px;
+  }
+
+  .greeting-title {
+    font-size: 96px;
+  }
+
+  .wish {
+    max-width: 100%;
+    margin-inline: auto;
+    font-size: 20px;
+    line-height: 1.7;
+  }
+
+  .pine-line {
+    bottom: 46px;
+    gap: 1px;
+    transform: scale(0.78);
+    transform-origin: center bottom;
+  }
+
+  .pine-tree:nth-child(2n) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .season-label,
+  .wish {
+    opacity: 1;
+    transform: none;
+    animation-delay: 0ms !important;
+  }
+
+  .word {
+    opacity: 0;
+    animation-name: proposal-line-fade !important;
+    animation-duration: 300ms !important;
+    animation-timing-function: ease-out !important;
+    animation-fill-mode: both !important;
+  }
+
+  .word-ronalyn {
+    animation-delay: 0ms !important;
+  }
+
+  .word-will {
+    animation-delay: 180ms !important;
+  }
+
+  .word-marry {
+    animation-delay: 360ms !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .greeting-title {
+    font-size: 72px;
+  }
+
+  .wish {
+    font-size: 18px;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 801px) {
+  .greeting-title {
+    font-size: 192px;
+  }
+
+  .wish {
+    font-size: 24px;
+  }
+}

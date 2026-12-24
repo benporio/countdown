@@ -1,0 +1,236 @@
+:root {
+  color-scheme: light;
+  --ink: #173a35;
+  --muted: #586f69;
+  --line: #c8d8d3;
+  --acid: #886426;
+  --signal: #b84f58;
+  --pine: #64866f;
+  --ground: #f4f8f6;
+  font-family: "Space Mono", monospace;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(rgba(100, 134, 119, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 79, 88, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 48%, #ffffff 0%, #f4f8f6 55%, #e7f0ed 100%);
+  background-size: 80px 80px, 80px 80px, 100% 100%;
+}
+
+.countdown-screen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(100% - 64px, 1120px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding-block: 34px 26px;
+}
+
+.countdown-screen::before,
+.countdown-screen::after {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  content: "";
+}
+
+.countdown-screen::before {
+  top: 78px;
+  height: 9px;
+  background-image:
+    radial-gradient(circle at 7px 5px, var(--signal) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 21px 5px, var(--acid) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 35px 5px, var(--pine) 0 3px, transparent 3.5px),
+    linear-gradient(var(--line), var(--line));
+  background-position: 0 0, 0 0, 0 0, 0 1px;
+  background-repeat: repeat-x;
+  background-size: 42px 9px, 42px 9px, 42px 9px, 100% 1px;
+}
+
+.countdown-screen::after {
+  bottom: 76px;
+  height: 1px;
+  background: var(--line);
+}
+
+.topline,
+.target-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.brand {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+}
+
+.brand-mark,
+.target-label {
+  color: var(--muted);
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--acid);
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pine);
+  box-shadow: 0 0 12px rgba(100, 134, 111, 0.45);
+}
+
+.timer {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  padding-block: 72px;
+  text-align: center;
+}
+
+.timer::before,
+.timer::after {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  content: "";
+  border-color: var(--signal);
+  border-style: solid;
+  opacity: 0.85;
+}
+
+.timer::before {
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.timer::after {
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--acid);
+  font-size: 11px;
+}
+
+h1 {
+  margin: 0 0 30px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.digits {
+  display: block;
+  color: var(--ink);
+  font-family: "Orbitron", sans-serif;
+  font-size: 336px;
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 36px rgba(100, 134, 111, 0.18);
+}
+
+.time-units {
+  display: flex;
+  justify-content: center;
+  gap: 154px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.target-line time {
+  color: var(--ink);
+  text-align: right;
+}
+
+.target-separator {
+  padding-inline: 5px;
+  color: var(--signal);
+}
+
+@media (max-width: 1200px) {
+  .digits {
+    font-size: 192px;
+  }
+}
+
+@media (max-width: 800px) {
+  .digits {
+    font-size: 144px;
+  }
+}
+
+@media (max-width: 600px) {
+  .countdown-screen {
+    width: calc(100% - 36px);
+    padding-block: 26px 22px;
+  }
+
+  .countdown-screen::before {
+    top: 66px;
+  }
+
+  .countdown-screen::after {
+    bottom: 66px;
+  }
+
+  .topline,
+  .target-line {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .timer {
+    padding-block: 58px;
+  }
+
+  h1 {
+    font-size: 16px;
+  }
+
+  .digits {
+    font-size: 96px;
+  }
+
+  .time-units {
+    gap: 70px;
+    font-size: 9px;
+  }
+
+  .target-line {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .digits {
+    font-size: 72px;
+  }
+}
